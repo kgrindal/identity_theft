@@ -1,0 +1,8 @@
+# Identity Theft pipeline dependencies
+# Install with: pip install -r requirements.txt
+
+beautifulsoup4>=4.14.0   # IC3 HTML parsing (ingest/ic3_html.py)
+lxml>=6.0.0              # HTML parser backend for BeautifulSoup
+openpyxl>=3.1.0          # FTC Excel workbooks 2009–2016 (ingest/ftc_excel.py, pending)
+pandas>=2.0.0            # All data manipulation and CSV I/O
+requests>=2.31.0         # HTTP fetching (if re-downloading source files)
