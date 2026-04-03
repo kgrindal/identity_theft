@@ -209,9 +209,10 @@ def normalize_ftc_state_idt(dry_run: bool = False) -> pd.DataFrame:
     report_count_col = next((c for c in df.columns if "# of reports" in c.lower()
                              and "100" not in c.lower()), None)
 
-    df["idt_rank"]        = df["Rank"].apply(parse_count)
-    df["reports_per_100k"] = df["reports_per_100k_raw"].apply(parse_usd)
-    df["report_count"]    = df[report_count_col].apply(parse_count) if report_count_col else None
+    df["idt_rank"]         = df["Rank"].apply(parse_count).astype("Int64")
+    df["reports_per_100k"] = df["reports_per_100k_raw"].apply(parse_usd).round(1)
+    df["report_count"]     = (df[report_count_col].apply(parse_count).astype("Int64")
+                               if report_count_col else None)
 
     df["year"] = pd.to_numeric(df["year"], errors="coerce").astype("Int64")
 
