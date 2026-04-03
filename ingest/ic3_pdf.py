@@ -83,9 +83,9 @@ STATE_ABBR = {
 
 AGE_LINE_RE = re.compile(
     r"(Under 20|\d{2}\s*[-\u2013]\s*\d{2}|(?:Over|Above)\s+60)"
-    r"\s+([\d,]+)\s+\$\s*([\d,]+-?)"    # male count, male loss (may be "-")
-    r"\s+([\d,]+)\s+\$\s*([\d,]+-?)"    # female count, female loss
-    r"\s+([\d,]+)\s+\$\s*([\d,]+-?)",   # total count, total loss
+    r"\s+([\d,]+)\s+\$\s*([\d,]+|-)"    # male count, male loss (may be "$-")
+    r"\s+([\d,]+)\s+\$\s*([\d,]+|-)"    # female count, female loss
+    r"\s+([\d,]+)\s+\$\s*([\d,]+|-)",   # total count, total loss
 )
 
 # Normalise age range labels to match HTML ingester output
